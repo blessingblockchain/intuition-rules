@@ -1,0 +1,52 @@
+# Heuristic Audit Configuration for Intuition Protocol
+# Wires heuristic checks against contract scopes
+# Used by: audit-solidity, security-reviewer agent
+
+scope:
+  - path: intuition-contracts-v2/src/protocol/emissions/TrustBonding.sol
+    focus_lines: [347, 359, 395, 470, 606]
+    heuristics:
+      - claim_rewards_epoch_boundary
+      - utilization_ratio_gaming
+      - total_claimed_invariant
+      - recipient_manipulation
+      - division_by_zero_utilization
+  - path: intuition-contracts-v2/src/protocol/curves/ProgressiveCurve.sol
+    focus_lines: [56, 83, 159]
+    heuristics:
+      - slope_validation
+      - preview_withdraw_underflow
+      - preview_mint_rounding
+      - first_deposit_manipulation
+      - curve_math_overflow
+  - path: intuition-contracts-v2/src/protocol/curves/OffsetProgressiveCurve.sol
+    focus_lines: [61, 86, 160]
+    heuristics:
+      - offset_underflow_init
+      - preview_withdraw_offset
+      - max_shares_assets_overflow
+  - path: intuition-contracts-v2/src/protocol/wallet/AtomWallet.sol
+    focus_lines: [106, 158, 220]
+    heuristics:
+      - execute_batch_dos
+      - ownership_race
+      - entrypoint_drain
+      - reentrancy_execute
+  - path: intuition-contracts-v2-periphery/contracts/TrustSwapAndBridgeRouter.sol
+    focus_lines: [70, 158, 220]
+    heuristics:
+      - bridge_fee_amount_mismatch
+      - path_validation_bypass
+      - swap_slippage_bridge
+  - path: intuition-contracts-v2/src/protocol/curves/BaseCurve.sol
+    focus_lines: [1, 213]
+    heuristics:
+      - upgrade_gap_storage
+      - child_check_bypass
+      - rounding_consistency
+
+excluded_findings:
+  - M-01  # TrustSwapAndBridgeRouter: stuck ETH refund (known)
+  - M-02  # TrustSwapAndBridgeRouter: recipient validation (FIXED)
+  - M-03  # TrustSwapAndBridgeRouter: stale bridge fee (known)
+  - L-01  # TrustSwapAndBridgeRouter: allowance accumulation (known)
